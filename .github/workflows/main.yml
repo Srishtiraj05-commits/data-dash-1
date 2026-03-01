@@ -1,21 +1,23 @@
-name: Run Scraper
-on: [push, workflow_dispatch] # This makes it run when you save or click a button
+name: DataDash Automated QA
+on: [push, workflow_dispatch]
 
 jobs:
-  build:
+  scrape-and-sum:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup Node
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Install Playwright
-        run: |
-          npm install playwright
-          npx playwright install chromium --with-deps
+      - name: Install dependencies
+        run: npm install playwright
 
-      - name: Execute Script - 23f2004440@ds.study.iitm.ac.in
+      - name: Install Playwright Browsers
+        run: npx playwright install chromium --with-deps
+
+      - name: Execute Scraper for 23f2003806@ds.study.iitm.ac.in
         run: node scrape.js
